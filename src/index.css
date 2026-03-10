@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography scale */
+  --font-size-display-1: 3.5rem;
+  --font-size-display-2: 2.75rem;
+  --font-size-display-3: 2rem;
+  --font-size-headline:  1.125rem;
+  --font-size-body:      1rem;
+  --font-size-legal:     0.75rem;
+  --font-size-label-1:   0.875rem;
+
+  /* Border radius */
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-elevation-2: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Coinbase design system — explicit utility overrides */
+@layer utilities {
+  /* Text colors */
+  .text-gray-100 { color: #0a0b0d !important; }
+  .text-gray-80  { color: #3d4149 !important; }
+  .text-gray-60  { color: #5b616e !important; }
+  .text-gray-40  { color: #9ba3af !important; }
+  .text-gray-20  { color: #d1d5db !important; }
+  .text-gray-15  { color: #e6e8eb !important; }
+  .text-gray-10  { color: #eef0f3 !important; }
+  .text-gray-5   { color: #f8f9fa !important; }
+  .text-blue-60  { color: #0052ff !important; }
+
+  /* Background colors */
+  .bg-gray-100  { background-color: #0a0b0d !important; }
+  .bg-gray-80   { background-color: #3d4149 !important; }
+  .bg-gray-60   { background-color: #5b616e !important; }
+  .bg-gray-40   { background-color: #9ba3af !important; }
+  .bg-gray-20   { background-color: #d1d5db !important; }
+  .bg-gray-15   { background-color: #e6e8eb !important; }
+  .bg-gray-10   { background-color: #eef0f3 !important; }
+  .bg-gray-5    { background-color: #f8f9fa !important; }
+  .bg-blue-60   { background-color: #0052ff !important; }
+  .bg-yellow-30 { background-color: #f5c842 !important; }
+
+  /* Border colors */
+  .border-gray-100 { border-color: #0a0b0d !important; }
+  .border-gray-60  { border-color: #5b616e !important; }
+  .border-gray-40  { border-color: #9ba3af !important; }
+  .border-gray-20  { border-color: #d1d5db !important; }
+
+  /* Hover variants */
+  .hover\:bg-gray-15:hover { background-color: #e6e8eb !important; }
+  .hover\:bg-gray-10:hover { background-color: #eef0f3 !important; }
+  .hover\:bg-gray-5:hover  { background-color: #f8f9fa !important; }
+}
+
+/* Flip animations for CryptoTable animated prices */
+@keyframes flip-up {
+  0%   { transform: translateY(0);     opacity: 1; }
+  49%  { transform: translateY(-100%); opacity: 0; }
+  50%  { transform: translateY(100%);  opacity: 0; }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes flip-down {
+  0%   { transform: translateY(0);    opacity: 1; }
+  49%  { transform: translateY(100%); opacity: 0; }
+  50%  { transform: translateY(-100%);opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+.flip-up   { animation: flip-up   0.35s ease-in-out; }
+.flip-down { animation: flip-down 0.35s ease-in-out; }
+
+/* Coinbase logo pulse for Loader */
+@keyframes coinbase-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.95); }
+}
